@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>連携コード - yt-studio</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>連携コード</h1>
+<p id="msg">このコードをコピーして、ターミナルに貼り付けて Enter を押してください。</p>
+<p><code id="code"></code></p>
+<button id="copy">コピー</button>
+<p style="font-size:.9em;color:#777">このページはコードを画面に出すだけで、どこにも送ったり記録したりしません。</p>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get("code"), err = q.get("error_description") || q.get("error");
+const el = document.getElementById("code");
+if (code) { el.textContent = code; }
+else { document.getElementById("msg").textContent = err ? "連携できませんでした: " + err : "コードがありません。"; document.getElementById("copy").hidden = true; }
+document.getElementById("copy").onclick = () => navigator.clipboard.writeText(code).then(() => { document.getElementById("copy").textContent = "コピーしました"; });
+</script>
+</body></html>
